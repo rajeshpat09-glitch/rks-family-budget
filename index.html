@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKS: Family Budget Book — 100% Offline Android App</title>
+  <meta name="description" content="Track household expenses, monthly budgets, bills, receipts, and savings 100% offline with zero ads and complete privacy." />
+  <meta property="og:title" content="RKS: Family Budget Book" />
+  <meta property="og:description" content="Simple, private, 100% offline family budget tracker for Android." />
+  <style>
+    :root {
+      --indigo: #1D2B6C;
+      --indigo-dark: #131D4B;
+      --gold: #D4AF37;
+      --gold-soft: #FBF4DB;
+      --bg: #F6F7FB;
+      --card: #FFFFFF;
+      --text: #1A1F36;
+      --muted: #5A627A;
+      --border: #E4E7F2;
+      --green: #16794C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(155deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+      color: #FFFFFF;
+      padding: 40px 20px 48px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 18px; }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      object-fit: cover;
+      background: var(--indigo);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212,175,55,0.18);
+      color: #F6DF8F;
+      border: 1px solid rgba(212,175,55,0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 30px; line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .tagline { font-size: 16px; color: #DCE2F7; max-width: 560px; margin: 0 auto 24px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #14192E;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .meta-note { margin-top: 14px; font-size: 13px; color: #C5CEEE; }
+    .banner-wrap { margin: -24px auto 24px; max-width: 740px; padding: 0 18px; }
+    .banner {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 10px 30px rgba(29,43,108,0.16);
+      border: 1px solid var(--border);
+    }
+    section { padding: 20px 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(29,43,108,0.05);
+    }
+    h2 { color: var(--indigo); font-size: 21px; margin-bottom: 14px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .feature {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .feature strong { display: block; color: var(--indigo); font-size: 15px; margin-bottom: 4px; }
+    .feature p { font-size: 14px; color: var(--muted); }
+    .steps { list-style: none; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 10px 0 10px 44px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pill-green {
+      display: inline-block;
+      background: #E6F6EE;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .changelog li { margin-left: 18px; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+    .notice {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #4A3D12;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 18px 40px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <img src="./app_icon_512x512.png" alt="RKS: Family Budget Book Icon" class="app-icon" onerror="this.style.display='none'" />
+      <div><span class="badge">100% Offline • Zero Ads • Free</span></div>
+      <h1>RKS: Family Budget Book</h1>
+      <p class="tagline">Simple, private household expense, budget, bill reminder, and savings tracking — all stored securely on your phone.</p>
+      <div class="btn-row">
+        <a class="btn-primary" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk">
+          Download Latest APK (v1.0)
+        </a>
+        <a class="btn-secondary" href="./privacy.html">Privacy Policy</a>
+      </div>
+      <p class="meta-note">Android 7.0+ (API 24+) • No Internet Permission • No Account Needed</p>
+    </div>
+  </header>
+
+  <div class="banner-wrap">
+    <img src="./feature_graphic_1024x500.png" alt="RKS: Family Budget Book Feature Banner" class="banner" onerror="this.style.display='none'" />
+  </div>
+
+  <main class="container">
+    <section>
+      <div class="card">
+        <h2>Why Families Love It</h2>
+        <div class="features">
+          <div class="feature">
+            <strong>100% Offline &amp; Private</strong>
+            <p>Zero internet permission, zero ads, zero tracking. Every record stays strictly on your device.</p>
+          </div>
+          <div class="feature">
+            <strong>Fingerprint &amp; Face Unlock</strong>
+            <p>Protect your budget with a local password plus optional biometric unlock.</p>
+          </div>
+          <div class="feature">
+            <strong>6-Month &amp; 1-Year Trends</strong>
+            <p>Visual grouped bar chart comparing monthly income, spending, and net savings.</p>
+          </div>
+          <div class="feature">
+            <strong>Receipt &amp; Proof Photos</strong>
+            <p>Attach bill receipts or salary slips using Android's zero-permission Photo Picker, compressed privately on-device.</p>
+          </div>
+          <div class="feature">
+            <strong>Home Screen Quick Widget</strong>
+            <p>Check today's spend and remaining monthly budget right from your home screen with a + Add shortcut.</p>
+          </div>
+          <div class="feature">
+            <strong>CSV Backup &amp; Smart Reminders</strong>
+            <p>Export/restore your full ledger anytime, with a gentle monthly backup nudge and private bill reminders.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How to Install on Android</h2>
+        <ol class="steps">
+          <li>Tap <strong>Download Latest APK</strong> above to save <code>RKS-Family-Budget-Book.apk</code>.</li>
+          <li>Open your phone's <strong>Downloads</strong> notification or <strong>Files</strong> app and tap the APK file.</li>
+          <li>If Android asks, allow <strong>Install unknown apps</strong> for Chrome or Files, then tap <strong>Install</strong>.</li>
+        </ol>
+        <div class="notice">
+          <strong>Tip:</strong> Because this app is downloaded directly from our website instead of Google Play, Android may show a standard warning like <em>"File might be harmful."</em> That appears for all direct APK downloads. Updates installed from this same site keep all your saved budget data intact.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill-green">Latest Release • v1.0</span>
+        <h2>What's Included</h2>
+        <ul class="changelog">
+          <li>Complete family income, expense, budget, and custom section tracking.</li>
+          <li>Income calendar date picker, Bank/UPI/Cash modes, Copy Last Month, source breakdown, and proof slips.</li>
+          <li>Optional fingerprint / face unlock using Android biometric hardware.</li>
+          <li>Interactive 6-month and 1-year income vs. spending trend chart.</li>
+          <li>Local receipt photo attachments with full-screen viewer.</li>
+          <li>Monthly CSV backup reminder nudge and full CSV/PDF export.</li>
+          <li>Royal Indigo home screen quick summary widget with instant + Add button.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Developed by Rajesh Kumar</strong> • Contact: <a href="mailto:rajesh_ranchi11@hotmail.com">rajesh_ranchi11@hotmail.com</a></p>
+    <p style="margin-top:8px;">
+      <a href="./privacy.html">Privacy Policy</a> &nbsp;•&nbsp;
+      <a href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases">All Releases</a>
+    </p>
+  </footer>
+</body>
+</html>

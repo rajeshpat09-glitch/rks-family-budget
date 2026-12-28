@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rajeshpat09-glitch.github.io/rks-family-budget/sitemap.xml

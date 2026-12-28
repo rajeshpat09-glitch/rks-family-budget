@@ -12,6 +12,7 @@ Simple, private household expense, monthly budget, bill reminder, and savings tr
 - **Official Website:** https://rajeshpat09-glitch.github.io/rks-family-budget/
 - **Latest APK Download (v1.1 • 14.6 MB):** https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk
 - **Privacy Policy:** https://rajeshpat09-glitch.github.io/rks-family-budget/privacy.html
+- **More by Rajesh Kumar:** [RKS UseVerse](https://rks-useverse.cloud.run) — 14+ interactive web tools, arcade games &amp; offline utilities
 
 ## Key Features
 - **100% Offline & Private** — No internet permission, no ads, no analytics, no accounts.

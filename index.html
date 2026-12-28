@@ -4,15 +4,34 @@
   <meta name="google-site-verification" content="jZiBDQSu2L5jyH-S25DU3t7pef8yRNIK3lyj7a22GFM" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D2B6C" />
   <title>RKS: Family Budget Book — 100% Offline Android App</title>
   <meta name="description" content="Track household expenses, monthly budgets, bills, receipts, and savings 100% offline with zero ads and complete privacy." />
-  <meta property="og:title" content="RKS: Family Budget Book" />
-  <meta property="og:description" content="Simple, private, 100% offline family budget tracker for Android." />
+  <link rel="canonical" href="https://rajeshpat09-glitch.github.io/rks-family-budget/" />
+  <link rel="icon" type="image/png" href="./ic_launcher.png" />
+  <link rel="apple-touch-icon" href="./ic_launcher.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RKS: Family Budget Book" />
+  <meta property="og:title" content="RKS: Family Budget Book — 100% Offline Android App" />
+  <meta property="og:description" content="Simple, private, 100% offline family budget tracker for Android. Zero ads, zero internet permission, biometric lock &amp; CSV backup." />
+  <meta property="og:url" content="https://rajeshpat09-glitch.github.io/rks-family-budget/" />
+  <meta property="og:image" content="https://rajeshpat09-glitch.github.io/rks-family-budget/feature_graphic_1024x500.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="RKS: Family Budget Book banner — Private, Offline, Kitchen, Home &amp; Savings" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RKS: Family Budget Book — 100% Offline Android App" />
+  <meta name="twitter:description" content="Simple, private, 100% offline family budget tracker for Android. Zero ads, zero internet permission." />
+  <meta name="twitter:image" content="https://rajeshpat09-glitch.github.io/rks-family-budget/feature_graphic_1024x500.png" />
+
   <style>
     :root {
       --indigo: #1D2B6C;
       --indigo-dark: #131D4B;
       --gold: #D4AF37;
+      --gold-light: #F6DF8F;
       --gold-soft: #FBF4DB;
       --bg: #F6F7FB;
       --card: #FFFFFF;
@@ -28,10 +47,26 @@
       color: var(--text);
       line-height: 1.6;
     }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--gold);
+      color: #14192E;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 12px; }
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
     .hero {
       background: linear-gradient(155deg, var(--indigo) 0%, var(--indigo-dark) 100%);
       color: #FFFFFF;
-      padding: 40px 20px 48px;
+      padding: 40px 20px 52px;
       text-align: center;
       border-bottom: 4px solid var(--gold);
     }
@@ -49,7 +84,7 @@
     .badge {
       display: inline-block;
       background: rgba(212,175,55,0.18);
-      color: #F6DF8F;
+      color: var(--gold-light);
       border: 1px solid rgba(212,175,55,0.5);
       padding: 4px 12px;
       border-radius: 999px;
@@ -73,8 +108,9 @@
       padding: 14px 26px;
       border-radius: 12px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.22);
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .btn-primary:hover { filter: brightness(1.04); }
     .btn-primary:active { transform: scale(0.98); }
     .btn-secondary {
       display: inline-flex;
@@ -88,17 +124,53 @@
       padding: 13px 20px;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.3);
+      transition: background 0.15s ease;
     }
-    .meta-note { margin-top: 14px; font-size: 13px; color: #C5CEEE; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+    .meta-note { margin-top: 12px; font-size: 13px; color: #C5CEEE; }
+    .meta-link { color: var(--gold-light); text-decoration: underline; font-weight: 600; }
+    .checksum-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 12px;
+      color: #DCE2F7;
+      max-width: 100%;
+    }
+    .checksum-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--gold-light);
+      word-break: break-all;
+    }
+    .checksum-btn {
+      border: 1px solid rgba(212,175,55,0.55);
+      background: rgba(212,175,55,0.16);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
     .banner-wrap { margin: -24px auto 24px; max-width: 740px; padding: 0 18px; }
     .banner {
       width: 100%;
+      height: auto;
       border-radius: 16px;
       display: block;
       box-shadow: 0 10px 30px rgba(29,43,108,0.16);
       border: 1px solid var(--border);
+      background: var(--indigo);
     }
-    section { padding: 20px 0; }
+    main { padding: 8px 0 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -108,6 +180,58 @@
       box-shadow: 0 4px 16px rgba(29,43,108,0.05);
     }
     h2 { color: var(--indigo); font-size: 21px; margin-bottom: 14px; }
+    h3 { color: var(--indigo); font-size: 17px; margin-bottom: 8px; }
+
+    /* Screenshot Carousel */
+    .shots-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shot-item {
+      flex: 0 0 172px;
+      scroll-snap-align: start;
+      text-align: center;
+      margin: 0;
+    }
+    .shot-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 6px 16px rgba(29,43,108,0.12);
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .shot-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(29,43,108,0.18);
+    }
+    .shot-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot-cap {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .shots-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* Features Grid */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -121,6 +245,8 @@
     }
     .feature strong { display: block; color: var(--indigo); font-size: 15px; margin-bottom: 4px; }
     .feature p { font-size: 14px; color: var(--muted); }
+
+    /* Install Steps */
     .steps { list-style: none; counter-reset: step; }
     .steps li {
       counter-increment: step;
@@ -156,7 +282,18 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
+    .pill-muted {
+      display: inline-block;
+      background: #EEF0F7;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
     .changelog li { margin-left: 18px; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
     .notice {
       background: var(--gold-soft);
       border-left: 4px solid var(--gold);
@@ -166,66 +303,167 @@
       color: #4A3D12;
       margin-top: 12px;
     }
+
+    /* Screenshot Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 36, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 100%;
+    }
+    .lb-img {
+      max-height: 78vh;
+      max-width: min(82vw, 420px);
+      width: auto;
+      height: auto;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.22);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      background: var(--indigo-dark);
+    }
+    .lb-nav, .lb-close {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .lb-nav:hover, .lb-close:hover { background: rgba(255,255,255,0.24); }
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 22px;
+    }
+    .lb-caption {
+      margin-top: 12px;
+      color: #E8ECF9;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
     footer {
       text-align: center;
-      padding: 28px 18px 40px;
+      padding: 24px 18px 40px;
       font-size: 14px;
       color: var(--muted);
     }
+    footer p + p { margin-top: 8px; }
     footer a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      h1 { font-size: 25px; }
+      .card { padding: 18px; }
+      .lb-img { max-width: 72vw; }
+      .lb-nav { width: 34px; height: 34px; font-size: 18px; }
+    }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="hero">
     <div class="container">
-      <img src="./ic_launcher.png" alt="RKS: Family Budget Book Icon" class="app-icon" onerror="this.style.display='none'" />
-      <div><span class="badge">100% Offline • Zero Ads • Free</span></div>
+      <img src="./ic_launcher.png" alt="RKS: Family Budget Book Icon" class="app-icon" width="96" height="96" />
+      <div><span class="badge">100% Offline &bull; Zero Ads &bull; Free</span></div>
       <h1>RKS: Family Budget Book</h1>
       <p class="tagline">Simple, private household expense, budget, bill reminder, and savings tracking — all stored securely on your phone.</p>
       <div class="btn-row">
         <a class="btn-primary" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk">
-          Download Latest APK (v1.1)
+          Download Latest APK (v1.1 &middot; 14.6 MB)
         </a>
         <a class="btn-secondary" href="./privacy.html">Privacy Policy</a>
       </div>
-      <p class="meta-note">Android 7.0+ (API 24+) • No Internet Permission • No Account Needed</p>
-      <p class="meta-note" style="margin-top:8px;">
+      <p class="meta-note">Android 7.0+ (API 24+) &bull; Released Dec 24, 2026 &bull; No Internet Permission &bull; No Account Needed</p>
+      <div class="checksum-box">
+        <span>SHA-256:</span>
+        <code id="apkSha">c6ae6e43…093e4</code>
+        <button type="button" class="checksum-btn" id="copyShaBtn" data-sha="c6ae6e43a19af082174cf9c6605a80b32f1a64b885590d56930aadffd7c093e4">Copy full hash</button>
+      </div>
+      <p class="meta-note">
         Download not starting? Open this page in <strong>Chrome</strong> or tap
-        <a href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest" style="color:#F6DF8F;text-decoration:underline;font-weight:600;">Download from GitHub Releases</a>
+        <a class="meta-link" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest">Download from GitHub Releases</a>
       </p>
     </div>
   </header>
 
   <div class="banner-wrap">
-    <img src="./feature_graphic_1024x500.png" alt="RKS: Family Budget Book Feature Banner" class="banner" onerror="this.style.display='none'" />
+    <picture>
+      <source srcset="./feature_graphic_1024x500.webp" type="image/webp" />
+      <img src="./feature_graphic_1024x500.png" alt="RKS: Family Budget Book Feature Banner" class="banner" width="1024" height="500" />
+    </picture>
   </div>
 
-  <main class="container">
-    <section>
+  <main id="main-content" class="container">
+    <section id="screenshots" aria-labelledby="shots-heading">
       <div class="card">
-        <h2>App Screenshots</h2>
-        <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;">
-          <figure style="flex:0 0 185px;scroll-snap-align:start;text-align:center;margin:0;">
-            <img src="./screen-home.jpg" alt="Home Screen" style="width:100%;border-radius:16px;border:1px solid #E4E7F2;box-shadow:0 6px 16px rgba(29,43,108,0.12);" onerror="this.parentElement.style.display='none'" />
-            <figcaption style="font-size:12px;color:#5A627A;margin-top:6px;">Home &amp; Budget</figcaption>
+        <h2 id="shots-heading">App Screenshots</h2>
+        <div class="shots-row">
+          <figure class="shot-item">
+            <button type="button" class="shot-btn" data-shot="0" aria-label="Zoom Home and Budget screenshot">
+              <picture>
+                <source srcset="./screen-home.webp" type="image/webp" />
+                <img src="./screen-home.jpg" alt="Home and Budget Screen" width="720" height="1493" loading="lazy" decoding="async" />
+              </picture>
+            </button>
+            <figcaption class="shot-cap">Home &amp; Budget</figcaption>
           </figure>
-          <figure style="flex:0 0 185px;scroll-snap-align:start;text-align:center;margin:0;">
-            <img src="./screen-history.jpg" alt="History and Receipts" style="width:100%;border-radius:16px;border:1px solid #E4E7F2;box-shadow:0 6px 16px rgba(29,43,108,0.12);" onerror="this.parentElement.style.display='none'" />
-            <figcaption style="font-size:12px;color:#5A627A;margin-top:6px;">History &amp; Receipts</figcaption>
+          <figure class="shot-item">
+            <button type="button" class="shot-btn" data-shot="1" aria-label="Zoom History and Receipts screenshot">
+              <picture>
+                <source srcset="./screen-history.webp" type="image/webp" />
+                <img src="./screen-history.jpg" alt="History and Receipts Screen" width="720" height="1493" loading="lazy" decoding="async" />
+              </picture>
+            </button>
+            <figcaption class="shot-cap">History &amp; Receipts</figcaption>
           </figure>
-          <figure style="flex:0 0 185px;scroll-snap-align:start;text-align:center;margin:0;">
-            <img src="./screen-trends.jpg" alt="Trends and Income" style="width:100%;border-radius:16px;border:1px solid #E4E7F2;box-shadow:0 6px 16px rgba(29,43,108,0.12);" onerror="this.parentElement.style.display='none'" />
-            <figcaption style="font-size:12px;color:#5A627A;margin-top:6px;">Trends &amp; Income</figcaption>
+          <figure class="shot-item">
+            <button type="button" class="shot-btn" data-shot="2" aria-label="Zoom Trends and Income screenshot">
+              <picture>
+                <source srcset="./screen-trends.webp" type="image/webp" />
+                <img src="./screen-trends.jpg" alt="Trends and Income Screen" width="720" height="1499" loading="lazy" decoding="async" />
+              </picture>
+            </button>
+            <figcaption class="shot-cap">Trends &amp; Income</figcaption>
           </figure>
-          <figure style="flex:0 0 185px;scroll-snap-align:start;text-align:center;margin:0;">
-            <img src="./screen-backup.jpg" alt="Backup and Privacy" style="width:100%;border-radius:16px;border:1px solid #E4E7F2;box-shadow:0 6px 16px rgba(29,43,108,0.12);" onerror="this.parentElement.style.display='none'" />
-            <figcaption style="font-size:12px;color:#5A627A;margin-top:6px;">Backup &amp; Lock</figcaption>
+          <figure class="shot-item">
+            <button type="button" class="shot-btn" data-shot="3" aria-label="Zoom Backup and Lock screenshot">
+              <picture>
+                <source srcset="./screen-backup.webp" type="image/webp" />
+                <img src="./screen-backup.jpg" alt="Backup and Privacy Lock Screen" width="720" height="1480" loading="lazy" decoding="async" />
+              </picture>
+            </button>
+            <figcaption class="shot-cap">Backup &amp; Lock</figcaption>
           </figure>
         </div>
-        <p style="font-size:12px;color:#5A627A;margin-top:4px;text-align:center;">Swipe sideways on mobile to view all screens.</p>
+        <p class="shots-hint">Tap any screenshot to zoom &bull; Swipe sideways on mobile to view all screens.</p>
       </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-heading">
       <div class="card">
-        <h2>Why Families Love It</h2>
+        <h2 id="features-heading">Why Families Love It</h2>
         <div class="features">
           <div class="feature">
             <strong>100% Offline &amp; Private</strong>
@@ -253,11 +491,13 @@
           </div>
         </div>
       </div>
+    </section>
 
+    <section id="install" aria-labelledby="install-heading">
       <div class="card">
-        <h2>How to Install on Android</h2>
+        <h2 id="install-heading">How to Install on Android</h2>
         <ol class="steps">
-          <li>Tap <strong>Download Latest APK</strong> above to save <code>RKS-Family-Budget-Book.apk</code>.</li>
+          <li>Tap <strong>Download Latest APK</strong> above to save <code>RKS-Family-Budget-Book.apk</code> (14.6 MB).</li>
           <li>Open your phone's <strong>Downloads</strong> notification or <strong>Files</strong> app and tap the APK file.</li>
           <li>If Android asks, allow <strong>Install unknown apps</strong> for Chrome or Files, then tap <strong>Install</strong>.</li>
         </ol>
@@ -265,20 +505,22 @@
           <strong>Tip:</strong> Because this app is downloaded directly from our website instead of Google Play, Android may show a standard warning like <em>"File might be harmful."</em> That appears for all direct APK downloads. Updates installed from this same site keep all your saved budget data intact.
         </div>
       </div>
+    </section>
 
+    <section id="changelog" aria-labelledby="changelog-heading">
       <div class="card">
-        <span class="pill-green">Latest Release • v1.1</span>
-        <h2>What's New in v1.1</h2>
+        <span class="pill-green">Latest Release &bull; v1.1</span>
+        <h2 id="changelog-heading">What's New in v1.1</h2>
         <ul class="changelog">
           <li><strong>Upgraded Income Section:</strong> Full calendar Pick Date, one-tap Copy Last Month's Income, Bank / UPI / Cash received modes, source breakdown &amp; filter, and optional payment proof / salary slip photos.</li>
           <li><strong>Selected Currency Everywhere:</strong> Income cards and Bill Due-Date Reminders now follow your chosen app currency automatically.</li>
           <li><strong>Safe Upgrade:</strong> Keeps all your existing offline expenses, incomes, budgets, and reminders intact.</li>
         </ul>
 
-        <hr style="border:none;border-top:1px solid #E4E7F2;margin:18px 0;" />
+        <hr class="divider" />
 
-        <span style="display:inline-block;background:#EEF0F7;color:#5A627A;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px;">Initial Release • v1.0</span>
-        <h3 style="color:#1D2B6C;font-size:17px;margin-bottom:8px;">What Started in v1.0</h3>
+        <span class="pill-muted">Initial Release &bull; v1.0</span>
+        <h3>What Started in v1.0</h3>
         <ul class="changelog">
           <li><strong>100% Offline &amp; Private:</strong> Expense &amp; income tracking, monthly budgets, CSV backup/restore, and bill reminders with zero ads or internet permission.</li>
           <li><strong>App Lock &amp; Biometrics:</strong> Local password protection with optional Fingerprint / Face Unlock.</li>
@@ -289,11 +531,87 @@
   </main>
 
   <footer>
-    <p><strong>Developed by Rajesh Kumar</strong> • Contact: <a href="mailto:rajesh_ranchi11@hotmail.com">rajesh_ranchi11@hotmail.com</a></p>
-    <p style="margin-top:8px;">
-      <a href="./privacy.html">Privacy Policy</a> &nbsp;•&nbsp;
-      <a href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases">All Releases</a>
+    <p><strong>Developed by Rajesh Kumar</strong> &bull; Contact: <a href="mailto:rajesh_ranchi11@hotmail.com">rajesh_ranchi11@hotmail.com</a></p>
+    <p>
+      <a href="./privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+      <a href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases">All Releases</a> &nbsp;&bull;&nbsp;
+      <a href="https://github.com/rajeshpat09-glitch/rks-family-budget">GitHub Repo</a>
     </p>
   </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
+      <img src="" alt="" class="lb-img" id="lbImg" />
+      <button type="button" class="lb-nav" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+    </div>
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copyShaBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const sha = copyBtn.getAttribute('data-sha');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(sha).then(function () {
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = prev; }, 1600);
+          }).catch(function () {});
+        });
+      }
+
+      const shots = [
+        { webp: './screen-home.webp', jpg: './screen-home.jpg', title: 'Home & Budget' },
+        { webp: './screen-history.webp', jpg: './screen-history.jpg', title: 'History & Receipts' },
+        { webp: './screen-trends.webp', jpg: './screen-trends.jpg', title: 'Trends & Income' },
+        { webp: './screen-backup.webp', jpg: './screen-backup.jpg', title: 'Backup & Lock' }
+      ];
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      let current = 0;
+
+      const showShot = function (idx) {
+        current = (idx + shots.length) % shots.length;
+        const s = shots[current];
+        lbImg.src = s.jpg;
+        lbImg.alt = s.title + ' Screenshot';
+        lbCap.textContent = s.title + ' (' + (current + 1) + ' / ' + shots.length + ')';
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      };
+      const closeLb = function () {
+        lb.hidden = true;
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('[data-shot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showShot(Number(btn.getAttribute('data-shot')));
+        });
+      });
+      lbClose.addEventListener('click', closeLb);
+      lbPrev.addEventListener('click', function () { showShot(current - 1); });
+      lbNext.addEventListener('click', function () { showShot(current + 1); });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showShot(current - 1);
+        if (e.key === 'ArrowRight') showShot(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>

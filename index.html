@@ -391,19 +391,19 @@
       <p class="tagline">Simple, private household expense, budget, bill reminder, and savings tracking — all stored securely on your phone.</p>
       <div class="btn-row">
         <a class="btn-primary" href="./downloads/RKS-Family-Budget-Book.apk" download="RKS-Family-Budget-Book.apk">
-          Download Latest APK (v1.3.1 &middot; 3.4 MB)
+          Download Latest APK (v1.4 &middot; 3.4 MB)
         </a>
         <a class="btn-secondary" href="./privacy.html">Privacy Policy</a>
       </div>
       <p class="meta-note">Android 7.0+ (API 24+) &bull; Released Dec 29, 2026 &bull; No Internet Permission &bull; No Account Needed</p>
       <div class="checksum-box">
         <span>SHA-256:</span>
-        <code id="apkSha">ed16d4d2…3aefb</code>
-        <button type="button" class="checksum-btn" id="copyShaBtn" data-sha="ed16d4d23d3ef35fbc9cc2cb578e37ae50c28955a727398ed1d19fe659e3aefb">Copy full hash</button>
+        <code id="apkSha">4bdf9c66…54cce</code>
+        <button type="button" class="checksum-btn" id="copyShaBtn" data-sha="4bdf9c66276d5a4af3e560b2defb7168030769902fec555ad2022fcd99854cce">Copy full hash</button>
       </div>
       <p class="meta-note">
         Download not starting? Open this page in <strong>Chrome</strong> or tap
-        <a class="meta-link" href="https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk">Direct v1.3.1 APK Link</a>
+        <a class="meta-link" href="https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk">Direct v1.4 APK Link</a>
       </p>
     </div>
   </header>
@@ -509,13 +509,23 @@
 
     <section id="changelog" aria-labelledby="changelog-heading">
       <div class="card">
-        <span class="pill-green">Latest Release &bull; v1.3.1 (versionCode 7)</span>
-        <h2 id="changelog-heading">What's New in v1.3.1</h2>
+        <span class="pill-green">Latest Release &bull; v1.4 (versionCode 8)</span>
+        <h2 id="changelog-heading">What's New in v1.4</h2>
+        <ul class="changelog">
+          <li><strong>Financial Year &amp; Calendar Year Overview:</strong> New <em>Yearly Overview</em> card on the Summary tab with an <strong>Apr&ndash;Mar Financial Year</strong> default plus a saved <strong>Jan&ndash;Dec Calendar Year</strong> toggle, auto-detected year picker chips, Income / Spent / Net tiles, a 12-month mini bar chart, and Top 4 categories.</li>
+          <li><strong>Tighter Receipt &amp; Salary Slip Compression:</strong> Downscales new attached photos to <code>1280px</code> at JPEG quality <code>72</code> (down from <code>1600px</code> / <code>82</code>) so bills stay sharp while keeping app loading fast and doubling Full ZIP backup capacity.</li>
+          <li><strong>Live Photo Storage Indicator:</strong> The Backup card now shows your saved receipt photo count and total size asynchronously (zero UI lag).</li>
+          <li><strong>Safe In-Place Upgrade:</strong> Signed with the exact same RSA-2048 key as v1.0 &mdash; keeps all your existing offline expenses, incomes, photos, budgets, and reminders intact with zero database migration needed.</li>
+        </ul>
+
+        <hr class="divider" />
+
+        <span class="pill-muted">Previous Release &bull; v1.3.1 (versionCode 7)</span>
+        <h3>What Was Added in v1.3.1</h3>
         <ul class="changelog">
           <li><strong>New Logo Everywhere &amp; Fixed Install Icon:</strong> Replaced the old shield logo on Login, Setup, About &amp; this website with the new <em>RKS UseVerse</em> emblem, and rebuilt the adaptive launcher icon inside a crisp 56% safe zone so wings and rocket never clip during install or on any launcher.</li>
           <li><strong>77% Smaller App Size (from v1.3):</strong> R8 shrinking + removing the old 355 KB logo dropped the APK from 14.8 MB down to just <strong>3.4 MB</strong>.</li>
-          <li><strong>Security &amp; Labels (from v1.3):</strong> <code>PBKDF2WithHmacSHA256</code> App Lock (backward-compatible), clean English labels (<em>Fruit</em>, <em>Vegetables</em>, <em>Milk / Dairy</em>, <em>Groceries</em>, <em>Electricity</em>), Full ZIP Backup copy, and all 16 CI unit tests passing.</li>
-          <li><strong>Safe In-Place Upgrade:</strong> Signed with the exact same RSA-2048 key as v1.0 &mdash; keeps all your existing offline expenses, incomes, photos, budgets, and reminders intact.</li>
+          <li><strong>Security &amp; Labels (from v1.3):</strong> <code>PBKDF2WithHmacSHA256</code> App Lock (backward-compatible), clean English labels (<em>Fruit</em>, <em>Vegetables</em>, <em>Milk / Dairy</em>, <em>Groceries</em>, <em>Electricity</em>), Full ZIP Backup copy, and all CI unit tests passing.</li>
         </ul>
 
         <hr class="divider" />

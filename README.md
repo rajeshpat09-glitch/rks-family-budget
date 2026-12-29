@@ -3,14 +3,15 @@
 ![RKS: Family Budget Book Banner](feature_graphic_1024x500.png)
 
 [![Website](https://img.shields.io/badge/Website-Live-1D2B6C?style=flat-square&logo=github)](https://rajeshpat09-glitch.github.io/rks-family-budget/)
-[![Latest Release](https://img.shields.io/badge/Download-APK%20v1.1-D4AF37?style=flat-square)](https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Download-APK%20v1.2-D4AF37?style=flat-square)](https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-16794C?style=flat-square)](https://rajeshpat09-glitch.github.io/rks-family-budget/privacy.html)
 
 Simple, private household expense, monthly budget, bill reminder, and savings tracking for Android — **100% offline, zero ads, zero internet permission**.
 
 ## Links
 - **Official Website:** https://rajeshpat09-glitch.github.io/rks-family-budget/
-- **Latest APK Download (v1.1 • 14.6 MB):** https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk
+- **Latest APK Download (v1.2 • 14.8 MB):** https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk
+- **APK SHA-256:** `b833022d1ef5b88a12a25f94d285b59d0d047ac3a154fbf6b8de901804aa3f65`
 - **Privacy Policy:** https://rajeshpat09-glitch.github.io/rks-family-budget/privacy.html
 - **More by Rajesh Kumar:** [RKS UseVerse](https://rks-useverse.cloud.run) — 15 interactive web tools, apps, arcade games &amp; offline utilities
 
